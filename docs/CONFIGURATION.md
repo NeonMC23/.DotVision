@@ -60,6 +60,7 @@ name = "ascii"
 
 [renderer.ascii]
 width = 180
+aspect_ratio = 0.5
 charset = "dense"
 theme = "green"
 invert = false
@@ -127,6 +128,7 @@ Future renderers will use similar namespaces:
 ```toml
 [renderer.ascii]
 width = 180
+aspect_ratio = 0.5
 charset = "dense"
 theme = "green"
 invert = false
@@ -140,6 +142,7 @@ dithering = "none"
 Planned options:
 
 - `width`: output width in characters;
+- `aspect_ratio`: character aspect-ratio correction;
 - `charset`: built-in charset name or literal charset;
 - `theme`: monochrome or color theme;
 - `invert`: reverse luminance mapping;

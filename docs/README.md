@@ -44,4 +44,4 @@ DotVision is currently in the foundation phase:
 - core interfaces exist;
 - Linux diagnostics exist;
 - the first renderer module exists;
-- the optimized real-time ASCII algorithm is the next major implementation step.
+- the first real ASCII renderer is implemented. The next major steps are terminal color quality, text rasterization, and virtual camera output.

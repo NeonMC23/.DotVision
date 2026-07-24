@@ -39,13 +39,12 @@ renderer = registry.create("ascii")
 
 ## ASCII renderer goals
 
-The ASCII renderer will provide:
+The ASCII renderer provides an initial implementation of:
 
 - configurable character width;
 - character aspect-ratio correction;
 - built-in charsets;
 - custom literal charsets;
-- future charset file loading;
 - brightness adjustment;
 - contrast adjustment;
 - gamma correction;
@@ -53,8 +52,14 @@ The ASCII renderer will provide:
 - thresholding;
 - sharpening;
 - Floyd-Steinberg dithering;
-- monochrome themes;
-- truecolor mode using average block color.
+- monochrome themes.
+
+Still planned:
+
+- truecolor mode using average block color;
+- charset file loading;
+- renderer presets;
+- more optimized dithering variants.
 
 ## Built-in charsets
 
@@ -64,7 +69,7 @@ Current built-ins:
 classic = " .:-=+*#%@"
 dense   = "@%#*+=-:. "
 blocks  = "█▓▒░ "
-minimal = "#:. "
+minimal = " #"
 ```
 
 Important detail:
@@ -73,9 +78,9 @@ Important detail:
 - some charsets are ordered from dense to sparse;
 - the renderer must normalize mapping behavior clearly.
 
-This will be formalized in the next renderer implementation step.
+DotVision stores ordering metadata for built-in charsets so both sparse-to-dense and dense-to-sparse notations can map luminance correctly.
 
-## Planned ASCII algorithm
+## ASCII algorithm
 
 Input:
 
@@ -103,8 +108,6 @@ optional thresholding
 optional dithering
     ↓
 luminance-to-character mapping
-    ↓
-optional color extraction per cell
     ↓
 TextGridFrame
 ```

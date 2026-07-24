@@ -137,6 +137,23 @@ dotvision preview \
   --theme green
 ```
 
+Useful ASCII options:
+
+```bash
+dotvision preview \
+  --width 160 \
+  --aspect-ratio 0.5 \
+  --charset dense \
+  --theme green \
+  --brightness 10 \
+  --contrast 1.2 \
+  --gamma 1.0 \
+  --threshold 128 \
+  --invert \
+  --sharpen \
+  --dithering floyd-steinberg
+```
+
 Intended behavior:
 
 - open a webcam;
@@ -149,7 +166,8 @@ Current status:
 - pipeline is wired;
 - OpenCV capture backend exists;
 - terminal output sink exists;
-- ASCII renderer currently emits a placeholder text grid until the full ASCII conversion algorithm is implemented.
+- ASCII renderer performs real frame-to-character conversion;
+- monochrome terminal themes are supported.
 
 Useful option during development:
 
@@ -179,6 +197,7 @@ Intended behavior:
 Current status:
 
 - command exists;
+- terminal preview can be used with `--preview`;
 - virtual camera diagnostics exist;
 - live virtual camera output is not yet complete.
 

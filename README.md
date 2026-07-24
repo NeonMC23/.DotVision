@@ -37,6 +37,10 @@ Implemented now:
 - OpenCV capture backend abstraction;
 - renderer registry;
 - initial ASCII renderer module structure;
+- first real ASCII frame conversion;
+- grayscale luminance mapping;
+- resize and character aspect-ratio correction;
+- brightness, contrast, gamma, invert, threshold, sharpening, and Floyd-Steinberg options;
 - output sink abstraction;
 - terminal output sink;
 - null output sink for benchmarks;
@@ -46,9 +50,7 @@ Implemented now:
 
 Not fully implemented yet:
 
-- optimized ASCII frame conversion;
-- ANSI color rendering;
-- Floyd-Steinberg dithering;
+- full ANSI per-character color rendering;
 - text rasterization to RGB image frames;
 - live virtual camera writer;
 - GPU acceleration;

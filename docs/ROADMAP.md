@@ -24,6 +24,8 @@ Goals:
 
 ## Phase 1: Real ASCII renderer
 
+Status: initial implementation complete. Further optimization and color work remains.
+
 Goals:
 
 - RGB to grayscale conversion;
@@ -45,6 +47,8 @@ dotvision preview --renderer ascii --width 180 --charset dense --theme green
 ```
 
 ## Phase 2: Terminal preview quality
+
+Status: partially implemented. Basic no-scroll ANSI output and monochrome themes exist.
 
 Goals:
 
