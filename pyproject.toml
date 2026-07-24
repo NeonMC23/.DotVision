@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dotvision"
+version = "0.1.0"
+description = "Realtime video-to-character rendering engine with virtual camera output."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "DotVision contributors" }]
+keywords = ["ascii", "video", "webcam", "terminal", "virtual-camera", "v4l2loopback"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = [
+  "typer>=0.12.0",
+  "rich>=13.7.0",
+  "numpy>=1.26.0",
+  "opencv-python-headless>=4.9.0.80",
+  "platformdirs>=4.2.0",
+  "tomli-w>=1.0.0; python_version >= '3.11'",
+]
+
+[project.optional-dependencies]
+virtualcam = ["pyvirtualcam>=0.12.0"]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-cov>=5.0.0",
+  "ruff>=0.5.0",
+  "mypy>=1.10.0",
+]
+
+[project.scripts]
+dotvision = "dotvision.cli.app:app"
+
+[project.urls]
+Homepage = "https://github.com/dotvision/dotvision"
+Repository = "https://github.com/dotvision/dotvision"
+Issues = "https://github.com/dotvision/dotvision/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["dotvision"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+strict = true
+packages = ["dotvision"]
